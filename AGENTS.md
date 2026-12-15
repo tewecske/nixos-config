@@ -33,7 +33,7 @@ are all superseded (see `README.md` "What replaced what").
   `homeConfigurations` entry per host.
 - `hosts/tewenixsrv/` — server NixOS config + hardware-configuration.nix.
 - `modules/` — server NixOS modules (`system.nix`, `cloudflared.nix`,
-  `gathedge.nix`, `plex.nix`, `jellyfin.nix`, `torrent.nix`, `photoprism.nix`,
+  `postgresql.nix`, `gathedge.nix`, `plex.nix`, `jellyfin.nix`, `torrent.nix`, `photoprism.nix`,
   `samba.nix`). `system.nix` also carries the server-admin tools + rclone sops
   secret (moved out of home-manager).
 - `users/tewe/nixos.nix` — tewe user SSH authorizedKeys (system level).

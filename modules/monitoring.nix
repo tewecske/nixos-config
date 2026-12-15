@@ -27,7 +27,7 @@ let
   # Units whose failure should page. Long-running services with Restart= only reach
   # "failed" once systemd gives up restarting them.
   watchedUnits = [
-    "gathedge-backup"
+    "postgresql-backup"
     "gathedge-backend"
     "gathedge-db-password"
     "postgresql"

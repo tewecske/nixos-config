@@ -30,6 +30,8 @@ in
     ../../modules/cloudflared.nix
     ../../modules/photoprism.nix
     ../../modules/samba.nix
+    ../../modules/postgresql.nix
+    ../../modules/postgresql-upgrade.nix
     ../../modules/gathedge.nix
     ../../modules/monitoring.nix
 

@@ -3,7 +3,7 @@
 # The app's own flake carries the NixOS module (services.gathedge); this file is the host's
 # half of the contract. That module is deliberately additive — it contributes a database, a
 # role and an nginx vhost, and asserts that the host turns Postgres and nginx on — so that a
-# second app later merges in without conflict.
+# second app later merges in without conflict. The cluster itself is in modules/postgresql.nix.
 #
 # Reached from outside through the Cloudflare tunnel in modules/cloudflared.nix: its ingress
 # points a public hostname at http://localhost:80, where nginx serves the SPA and proxies /api
@@ -11,19 +11,11 @@
 # tunnel is token-managed.
 {
   config,
-  pkgs,
   inputs,
   ...
 }:
 {
   imports = [ inputs.gathedge.nixosModules.default ];
-
-  services.postgresql = {
-    enable = true;
-    # Pinned rather than left to the nixpkgs default: a major-version bump moves the data
-    # directory format, and NixOS will not migrate it for you.
-    package = pkgs.postgresql_16;
-  };
 
   services.nginx.enable = true;
 
@@ -83,8 +75,10 @@
 
     captcha.siteKey = "0x4AAAAAAERIYkM5j5Z4gTDh";
 
+    # Off: Google Drive's token keeps expiring. modules/postgresql.nix dumps every database
+    # to the local Seagate disk instead.
     backup = {
-      enable = true;
+      enable = false;
       rcloneConfigFile = config.sops.secrets."rclone.conf".path; # mode 0400, root-owned
       remoteDir = "gdrive:backups/gathedge";
       retentionDays = 7;
