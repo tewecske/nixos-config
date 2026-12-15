@@ -16,37 +16,10 @@ let
   repo = "${config.home.homeDirectory}/${repoName}";
   link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/${path}";
 
-  # eMudhra CA compromise (Oct 2026): distrust the 8 compromised intermediates
-  # by appending their SHA-256 fingerprints to the JDK's blocked.certs
-  # (https://www.scala-lang.org/blog/jdk-certificate-vulnerability.html), and
-  # drop the two roots they chain to, which Oracle says to do even on the fixed
-  # releases (21.0.13 / 25.0.5). The store is read-only and rebuilding the JDK
-  # from source is slow, so copy it and patch the copy; java.home resolves to
-  # the copy.
-  blockEmudhra =
-    jdk:
-    let
-      self =
-        pkgs.runCommand "${jdk.name}-emudhra-blocked"
-          {
-            inherit (jdk) meta;
-            passthru = {
-              inherit (jdk) version;
-              home = "${self}/lib/openjdk";
-            };
-          }
-          ''
-            cp -a ${jdk} $out
-            chmod -R u+w $out
-            sec=$out/lib/openjdk/lib/security
-            cat ${./emudhra-blocked.certs} >> $sec/blocked.certs
-            for alias in "emsigneccrootcag3 [jdk]" "comodoaaaca [jdk]"; do
-              $out/bin/keytool -delete -keystore $sec/cacerts -storepass changeit -alias "$alias"
-            done
-          '';
-    in
-    self;
-  jdk25 = blockEmudhra pkgs.jdk25;
+  # eMudhra CA compromise (Oct 2026): 25.0.5.1 ships the 16 blocked
+  # fingerprints and drops the emsigneccrootcag3 / comodoaaaca roots, so the
+  # stock jdk25 needs no patching.
+  jdk25 = pkgs.jdk25;
   # The scala tools default to nixpkgs' `jre` (jdk21); run them on jdk25 too.
   withJre = pkg: pkg.override { jre = jdk25; };
 in
