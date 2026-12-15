@@ -13,7 +13,7 @@
 }:
 let
   topicPath = config.sops.secrets.ntfy_topic.path;
-  release = config.system.nixos.release; # "26.05"
+  release = config.system.nixos.release; # e.g. "26.11"
   branch = "nixos-${release}";
 
   # .05 releases get fixes until the end of December, .11 releases until the end of June.

@@ -16,7 +16,7 @@
 
   inputs = {
     # Server (tewenixsrv) builds against stable.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Dev environment (home-manager, standalone) builds against unstable, as
     # does cloudflared (modules/cloudflared.nix wants a recent release).
@@ -51,7 +51,7 @@
     # Provides nixosModules.default (services.gathedge) plus the overlay supplying
     # pkgs.gathedge-backend / pkgs.gathedge-web. Following nixpkgs matters: the module only
     # contributes overlays, so the packages build against the pin here, and the fixed-output
-    # hashes in the app repo were computed against this same 26.05.
+    # hashes in the app repo were computed against this same 26.11.
     gathedge = {
       url = "github:tewecske/gathedge";
       inputs.nixpkgs.follows = "nixpkgs";

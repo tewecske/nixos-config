@@ -48,7 +48,7 @@ are all superseded (see `README.md` "What replaced what").
 
 ## Conventions
 
-- Server NixOS config builds against stable (`nixpkgs` = nixos-26.05); home-manager
+- Server NixOS config builds against stable (`nixpkgs` = nixos-26.11); home-manager
   builds against `nixpkgs-unstable`. `cloudflared.nix` uses the unstable pin via
   `pkgs-unstable`.
 - Dotfiles under `bash/`, `scripts/`, `nvim/` use `mkOutOfStoreSymlink` to point
