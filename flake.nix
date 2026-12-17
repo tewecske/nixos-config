@@ -57,6 +57,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Single sign-on stack (Ory Hydra + provider containers): nixosModules.default
+    # (services.goweb). The container image is pinned separately in modules/goweb.nix.
+    goweb.url = "github:tewecske/goweb";
+
     # TUI for .env files, from my fork's dev branch. Provides
     # homeManagerModules.default (programs.lazyenv), imported in mkHome below.
     lazyenv = {

@@ -104,6 +104,21 @@
         "type": "github"
       }
     },
+    "goweb": {
+      "locked": {
+        "lastModified": 1792842475,
+        "narHash": "sha256-QLN0qHizuKnZC/vLjV+OEj5gR+kCLLNr4+eAOnvmM1E=",
+        "owner": "tewecske",
+        "repo": "goweb",
+        "rev": "682743f50a00649309691b5883ca727ac81d2b9a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tewecske",
+        "repo": "goweb",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -238,6 +253,7 @@
     "root": {
       "inputs": {
         "gathedge": "gathedge",
+        "goweb": "goweb",
         "home-manager": "home-manager",
         "lazyenv": "lazyenv",
         "llm-agents": "llm-agents",

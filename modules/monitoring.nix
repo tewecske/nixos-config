@@ -31,6 +31,10 @@ let
     "gathedge-backend"
     "gathedge-db-password"
     "postgresql"
+    "goweb-db-init"
+    "goweb-hydra-migrate"
+    "docker-goweb-hydra"
+    "docker-goweb-provider"
     "nginx"
     "security-update-check"
   ];

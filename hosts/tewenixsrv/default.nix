@@ -33,6 +33,7 @@ in
     ../../modules/postgresql.nix
     ../../modules/postgresql-upgrade.nix
     ../../modules/gathedge.nix
+    ../../modules/goweb.nix
     ../../modules/monitoring.nix
 
     # Include the results of the hardware scan.
@@ -133,6 +134,14 @@ in
       OnFailure=notify-failure@%n.service
     '';
   };
+
+  # Runs the app containers (modules/goweb.nix). Not modules/docker.nix: that also puts tewe in
+  # the docker group, which is root without a password. Use `sudo docker` here.
+  virtualisation.docker = {
+    enable = true;
+    autoPrune.enable = true;
+  };
+  virtualisation.oci-containers.backend = "docker";
 
   networking.hostName = "tewenixsrv";
 
