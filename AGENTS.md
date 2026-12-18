@@ -29,11 +29,11 @@ are all superseded (see `README.md` "What replaced what").
 ## Layout
 
 - `flake.nix` — inputs (nixpkgs stable + unstable, home-manager, llm-agents, nixGL,
-  sops-nix, gathedge, goweb) + one `nixosConfigurations.tewenixsrv` + one
+  sops-nix, gathedge, goweb, calbooker) + one `nixosConfigurations.tewenixsrv` + one
   `homeConfigurations` entry per host.
 - `hosts/tewenixsrv/` — server NixOS config + hardware-configuration.nix.
 - `modules/` — server NixOS modules (`system.nix`, `cloudflared.nix`,
-  `postgresql.nix`, `gathedge.nix`, `goweb.nix`, `plex.nix`, `jellyfin.nix`, `torrent.nix`, `photoprism.nix`,
+  `postgresql.nix`, `gathedge.nix`, `goweb.nix`, `calbooker.nix`, `plex.nix`, `jellyfin.nix`, `torrent.nix`, `photoprism.nix`,
   `samba.nix`). `system.nix` also carries the server-admin tools + rclone sops
   secret (moved out of home-manager).
 - `users/tewe/nixos.nix` — tewe user SSH authorizedKeys (system level).

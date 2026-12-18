@@ -35,6 +35,8 @@ let
     "goweb-hydra-migrate"
     "docker-goweb-hydra"
     "docker-goweb-provider"
+    "calbooker-db-init"
+    "docker-calbooker"
     "nginx"
     "security-update-check"
   ];

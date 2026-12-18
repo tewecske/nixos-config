@@ -34,6 +34,7 @@ in
     ../../modules/postgresql-upgrade.nix
     ../../modules/gathedge.nix
     ../../modules/goweb.nix
+    ../../modules/calbooker.nix
     ../../modules/monitoring.nix
 
     # Include the results of the hardware scan.
@@ -135,8 +136,8 @@ in
     '';
   };
 
-  # Runs the app containers (modules/goweb.nix). Not modules/docker.nix: that also puts tewe in
-  # the docker group, which is root without a password. Use `sudo docker` here.
+  # Runs the app containers (modules/goweb.nix, modules/calbooker.nix). Not modules/docker.nix:
+  # that also puts tewe in the docker group, which is root without a password. Use `sudo docker`.
   virtualisation.docker = {
     enable = true;
     autoPrune.enable = true;

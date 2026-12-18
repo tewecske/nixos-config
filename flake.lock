@@ -29,6 +29,21 @@
         "type": "github"
       }
     },
+    "calbooker": {
+      "locked": {
+        "lastModified": 1794054150,
+        "narHash": "sha256-PT6K2xqn7AyTHFyE/QIKlu03+Jup8SvMZuKCm7+D7Xk=",
+        "owner": "tewecske",
+        "repo": "calbooker",
+        "rev": "cef4d1930b70f60a2490d4428966426616b7151e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tewecske",
+        "repo": "calbooker",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -252,6 +267,7 @@
     },
     "root": {
       "inputs": {
+        "calbooker": "calbooker",
         "gathedge": "gathedge",
         "goweb": "goweb",
         "home-manager": "home-manager",

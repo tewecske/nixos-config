@@ -61,6 +61,10 @@
     # (services.goweb). The container image is pinned separately in modules/goweb.nix.
     goweb.url = "github:tewecske/goweb";
 
+    # Calendar booking app behind goweb's sign-on: nixosModules.default (services.calbooker).
+    # The container image is pinned separately in modules/calbooker.nix.
+    calbooker.url = "github:tewecske/calbooker";
+
     # TUI for .env files, from my fork's dev branch. Provides
     # homeManagerModules.default (programs.lazyenv), imported in mkHome below.
     lazyenv = {
